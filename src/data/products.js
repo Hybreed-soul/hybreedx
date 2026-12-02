@@ -1,0 +1,43 @@
+﻿export const currency = "$";
+
+export const products = [
+  {
+    id: "free-pack-1",
+    name: "Free Pack 1: Add Your Title",
+    type: "Free Pack",
+    price: 0,
+    description: "Add a short description of this pack here.",
+    quote: "Add the quote that goes with this track.",
+    posture: "Add the mindset and posture guidance for this pack.",
+    previewAudio: "",
+    track: "",
+    youtubeId: "REPLACE_WITH_VIDEO_ID",
+    cover: "",
+  },
+  {
+    id: "free-pack-2",
+    name: "Free Pack 2: Add Your Title",
+    type: "Free Pack",
+    price: 0,
+    description: "Add a short description of this pack here.",
+    quote: "Add the quote that goes with this track.",
+    posture: "Add the mindset and posture guidance for this pack.",
+    previewAudio: "",
+    track: "",
+    youtubeId: "REPLACE_WITH_VIDEO_ID",
+    cover: "",
+  },
+  {
+    id: "free-pack-3",
+    name: "Free Pack 3: Add Your Title",
+    type: "Free Pack",
+    price: 0,
+    description: "Add a short description of this pack here.",
+    quote: "Add the quote that goes with this track.",
+    posture: "Add the mindset and posture guidance for this pack.",
+    previewAudio: "",
+    track: "",
+    youtubeId: "REPLACE_WITH_VIDEO_ID",
+    cover: "",
+  },
+];
