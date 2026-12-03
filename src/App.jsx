@@ -10,6 +10,7 @@ import Shop from "./pages/Shop";
 import MyPacks from "./pages/MyPacks";
 import Book from "./pages/Book";
 import Cart from "./pages/Cart";
+import PaymentComplete from "./pages/PaymentComplete";
 
 export default function App() {
   return (
@@ -25,6 +26,7 @@ export default function App() {
         <Route path="/my-packs" element={<MyPacks />} />
         <Route path="/book" element={<Book />} />
         <Route path="/cart" element={<Cart />} />
+        <Route path="/payment-complete" element={<PaymentComplete />} />
       </Route>
     </Routes>
   );

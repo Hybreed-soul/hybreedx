@@ -3,17 +3,18 @@ import { createContext, useContext, useEffect, useState } from "react";
 const CartContext = createContext(null);
 const CART_KEY = "hybreedx-cart";
 const LIBRARY_KEY = "hybreedx-library";
+const PURCHASES_KEY = "hybreedx-purchases";
 
-function loadList(key) {
+function load(key, fallback) {
   try {
     const saved = localStorage.getItem(key);
-    return saved ? JSON.parse(saved) : [];
+    return saved ? JSON.parse(saved) : fallback;
   } catch {
-    return [];
+    return fallback;
   }
 }
 
-function saveList(key, value) {
+function save(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch {
@@ -22,13 +23,15 @@ function saveList(key, value) {
 }
 
 export function CartProvider({ children }) {
-  const [items, setItems] = useState(() => loadList(CART_KEY));
-  const [library, setLibrary] = useState(() => loadList(LIBRARY_KEY));
+  const [items, setItems] = useState(() => load(CART_KEY, []));
+  const [library, setLibrary] = useState(() => load(LIBRARY_KEY, []));
+  const [purchases, setPurchases] = useState(() => load(PURCHASES_KEY, {}));
 
-  useEffect(() => saveList(CART_KEY, items), [items]);
-  useEffect(() => saveList(LIBRARY_KEY, library), [library]);
+  useEffect(() => save(CART_KEY, items), [items]);
+  useEffect(() => save(LIBRARY_KEY, library), [library]);
+  useEffect(() => save(PURCHASES_KEY, purchases), [purchases]);
 
-  const hasPack = (id) => library.includes(id);
+  const hasPack = (id) => library.includes(id) || id in purchases;
   const isInCart = (id) => items.some((i) => i.id === id);
 
   const addItem = (product) => {
@@ -60,6 +63,17 @@ export function CartProvider({ children }) {
     setItems((current) => current.filter((i) => i.price > 0));
   };
 
+  const savePurchases = (map, reference) => {
+    setPurchases((current) => {
+      const next = { ...current };
+      Object.keys(map).forEach((id) => {
+        next[id] = { ...map[id], reference };
+      });
+      return next;
+    });
+    setItems((current) => current.filter((i) => !(i.id in map)));
+  };
+
   const total = items.reduce((sum, i) => sum + i.price, 0);
 
   return (
@@ -67,10 +81,12 @@ export function CartProvider({ children }) {
       value={{
         items,
         library,
+        purchases,
         addItem,
         removeItem,
         clearCart,
         claimFree,
+        savePurchases,
         hasPack,
         isInCart,
         total,
