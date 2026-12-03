@@ -11,6 +11,8 @@ import MyPacks from "./pages/MyPacks";
 import Book from "./pages/Book";
 import Cart from "./pages/Cart";
 import PaymentComplete from "./pages/PaymentComplete";
+import About from "./pages/About";
+import PolicyPage from "./pages/PolicyPage";
 
 export default function App() {
   return (
@@ -27,6 +29,9 @@ export default function App() {
         <Route path="/book" element={<Book />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/payment-complete" element={<PaymentComplete />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/terms" element={<PolicyPage kind="terms" />} />
+        <Route path="/privacy" element={<PolicyPage kind="privacy" />} />
       </Route>
     </Routes>
   );

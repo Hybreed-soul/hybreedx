@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import TechArena from "./TechArena";
+import Footer from "./Footer";
 
 const links = [
   { to: "/", label: "Home" },
@@ -13,6 +14,7 @@ const links = [
   { to: "/shop", label: "Shop" },
   { to: "/my-packs", label: "My Packs" },
   { to: "/book", label: "Book a Session" },
+  { to: "/about", label: "About" },
 ];
 
 export default function Layout() {
@@ -85,6 +87,7 @@ export default function Layout() {
       <main className="min-w-0 flex-1 p-4 md:p-6">
         <Outlet />
         <TechArena />
+        <Footer />
       </main>
     </div>
   );
