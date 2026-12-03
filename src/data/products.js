@@ -1,4 +1,4 @@
-﻿export const currency = "$";
+﻿export const currency = "₦";
 
 export const products = [
   {
@@ -38,6 +38,45 @@ export const products = [
     previewAudio: "",
     track: "",
     youtubeId: "REPLACE_WITH_VIDEO_ID",
+    cover: "",
+  },
+  {
+    id: "paid-pack-1",
+    name: "Paid Pack 1: Add Your Title",
+    type: "Pack",
+    price: 5000,
+    description: "Add a short description of this pack here.",
+    quote: "Add the quote that goes with this track.",
+    posture: "",
+    previewAudio: "",
+    track: "",
+    youtubeId: "",
+    cover: "",
+  },
+  {
+    id: "paid-pack-2",
+    name: "Paid Pack 2: Add Your Title",
+    type: "Pack",
+    price: 5000,
+    description: "Add a short description of this pack here.",
+    quote: "Add the quote that goes with this track.",
+    posture: "",
+    previewAudio: "",
+    track: "",
+    youtubeId: "",
+    cover: "",
+  },
+  {
+    id: "paid-pack-3",
+    name: "Paid Pack 3: Add Your Title",
+    type: "Pack",
+    price: 8000,
+    description: "Add a short description of this pack here.",
+    quote: "Add the quote that goes with this track.",
+    posture: "",
+    previewAudio: "",
+    track: "",
+    youtubeId: "",
     cover: "",
   },
 ];
