@@ -17,13 +17,23 @@ const links = [
   { to: "/about", label: "About" },
 ];
 
+function Wordmark() {
+  return (
+    <span className="font-display text-2xl">
+      Hybreed<span className="text-amber-300">X</span>
+    </span>
+  );
+}
+
 export default function Layout() {
   const { items } = useCart();
   const [open, setOpen] = useState(false);
 
   const linkClass = ({ isActive }) =>
-    `flex items-center justify-between rounded px-3 py-2 ${
-      isActive ? "bg-amber-300 text-slate-900" : "hover:bg-slate-800"
+    `flex items-center justify-between rounded-r border-l-4 px-3 py-2 ${
+      isActive
+        ? "border-amber-300 bg-slate-800 text-white"
+        : "border-transparent text-slate-300 hover:bg-slate-800/60"
     }`;
 
   const badge =
@@ -36,7 +46,7 @@ export default function Layout() {
   return (
     <div className="min-h-screen bg-slate-900 text-white md:flex">
       <header className="sticky top-0 z-40 flex items-center justify-between bg-slate-950 p-4 md:hidden">
-        <span className="text-xl font-bold text-amber-300">HybreedX</span>
+        <Wordmark />
         <div className="flex items-center gap-3">
           <Link
             to="/cart"
@@ -60,10 +70,11 @@ export default function Layout() {
           open ? "block" : "hidden"
         } bg-slate-950 p-4 md:block md:min-h-screen md:w-60`}
       >
-        <div className="mb-6 hidden text-2xl font-bold text-amber-300 md:block">
-          HybreedX
+        <div className="mb-8 hidden md:block">
+          <Wordmark />
+          <p className="mt-1 text-sm text-slate-400">Hybreed-soul</p>
         </div>
-        <nav className="flex flex-col gap-2">
+        <nav className="flex flex-col gap-1">
           {links.map((l) => (
             <NavLink
               key={l.to}
@@ -84,7 +95,7 @@ export default function Layout() {
         </nav>
       </aside>
 
-      <main className="min-w-0 flex-1 p-4 md:p-6">
+      <main className="min-w-0 flex-1 p-4 md:p-8">
         <Outlet />
         <TechArena />
         <Footer />

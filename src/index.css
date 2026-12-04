@@ -1,5 +1,61 @@
 @import "tailwindcss";
 
+@theme {
+  --font-display: "Caprasimo", Georgia, serif;
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+
+  --color-white: #fbf3e4;
+
+  --color-slate-50: #faf5ee;
+  --color-slate-100: #f1e8f5;
+  --color-slate-200: #e2d6ee;
+  --color-slate-300: #cdbfe0;
+  --color-slate-400: #a899c2;
+  --color-slate-500: #9a8bb6;
+  --color-slate-600: #5d4286;
+  --color-slate-700: #432a66;
+  --color-slate-800: #2d1a47;
+  --color-slate-900: #1f1132;
+  --color-slate-950: #150b24;
+
+  --color-amber-200: #f8c978;
+  --color-amber-300: #f2a93b;
+
+  --color-teal-300: #5fd1bf;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-slate-900);
+    color: var(--color-white);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-synthesis: none;
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-amber-300);
+    outline-offset: 3px;
+  }
+}
+
+/* Sitewide choice: small labels in sentence case, not ALL CAPS.
+   These sit outside the layers on purpose so they win over the utilities. */
+.uppercase {
+  text-transform: none;
+}
+.tracking-widest {
+  letter-spacing: 0.02em;
+}
+
+/* Entrance animation: photo from the top, text from the bottom, disc settles */
 @keyframes slideFromTop {
   from {
     opacity: 0;
@@ -22,6 +78,15 @@
   }
 }
 
+@keyframes vinylSettle {
+  from {
+    transform: rotate(-220deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
 .slide-from-top {
   animation: slideFromTop 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -30,9 +95,28 @@
   animation: slideFromBottom 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
 }
 
+/* The record: marigold label, spindle hole, fine grooves */
+.vinyl {
+  background:
+    radial-gradient(
+      circle,
+      var(--color-slate-950) 0 3%,
+      var(--color-amber-300) 3% 24%,
+      transparent 24%
+    ),
+    repeating-radial-gradient(
+      circle,
+      var(--color-slate-950) 0 2px,
+      var(--color-slate-800) 2px 4px
+    );
+  box-shadow: 0 0 0 2px var(--color-slate-950);
+  animation: vinylSettle 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .slide-from-top,
-  .slide-from-bottom {
+  .slide-from-bottom,
+  .vinyl {
     animation: none;
   }
 }
