@@ -14,23 +14,23 @@ export default function Shop() {
   });
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       <header>
-        <h1 className="text-4xl font-bold text-amber-300">Shop</h1>
-        <p className="mt-2 text-slate-300">
-          Packs from Hybreed-soul: a track, a quote, a mindset, and a video.
+        <h1 className="text-5xl text-white">Shop</h1>
+        <p className="mt-3 max-w-xl text-lg text-slate-300">
+          Each pack is a track, a quote, a mindset, and a video.
         </p>
       </header>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-3">
         {filters.map((f) => (
           <button
             key={f}
             onClick={() => setActive(f)}
-            className={`rounded px-4 py-2 font-semibold ${
+            className={`rounded-full border-2 px-5 py-2 font-semibold ${
               active === f
-                ? "bg-amber-300 text-slate-900"
-                : "bg-slate-800 hover:bg-slate-700"
+                ? "border-amber-300 bg-amber-300 text-slate-900"
+                : "border-slate-700 text-slate-300 hover:border-slate-500"
             }`}
           >
             {f}
@@ -40,10 +40,10 @@ export default function Shop() {
 
       {visible.length === 0 ? (
         <p className="text-slate-400">
-          Nothing here yet. Paid packs are coming.
+          No packs here yet. They are on the way.
         </p>
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-8 sm:grid-cols-2 xl:grid-cols-3">
           {visible.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}

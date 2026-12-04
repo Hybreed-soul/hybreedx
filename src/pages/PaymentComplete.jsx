@@ -43,49 +43,55 @@ export default function PaymentComplete() {
   }, [reference]);
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-4xl font-bold text-amber-300">Payment</h1>
+    <div className="space-y-10">
+      <header>
+        <h1 className="text-5xl text-white">Payment</h1>
+      </header>
 
       {state === "checking" && (
-        <p className="text-slate-300">Confirming your payment, one moment...</p>
-      )}
-
-      {state === "missing" && (
-        <p className="text-slate-300">
-          No payment reference found. If you just paid, check your email receipt
-          from Paystack.
+        <p className="text-lg text-slate-300">
+          Confirming your payment, one moment...
         </p>
       )}
 
-      {state === "success" && (
-        <div className="space-y-4 rounded-xl bg-slate-800 p-6">
-          <p className="text-2xl font-bold">Payment confirmed. Thank you!</p>
-          <p className="text-slate-300">
-            Your pack is now in My Packs. Keep this payment reference safe, it
-            lets you restore your pack on another device:
+      {state === "missing" && (
+        <div className="border-2 border-slate-700 bg-slate-800 p-8">
+          <p className="text-lg text-slate-300">
+            No payment reference found. If you just paid, check your email
+            receipt from Paystack.
           </p>
-          <p className="break-all rounded bg-slate-950 p-3 font-mono text-amber-300">
+        </div>
+      )}
+
+      {state === "success" && (
+        <div className="space-y-6 border-2 border-teal-300 bg-slate-800 p-8">
+          <h2 className="text-4xl text-teal-300">Payment confirmed</h2>
+          <p className="max-w-xl text-lg text-slate-200">
+            Thank you. Your pack is now in My packs. Keep this payment reference
+            safe, because it lets you restore your pack on another device.
+          </p>
+          <p className="break-all border-2 border-dashed border-slate-600 p-4 font-mono text-amber-300">
             {reference}
           </p>
           <Link
             to="/my-packs"
-            className="inline-block rounded bg-amber-300 px-4 py-2 font-semibold text-slate-900 hover:bg-amber-200"
+            className="inline-block rounded-full bg-amber-300 px-8 py-3 font-semibold text-slate-900 hover:bg-amber-200"
           >
-            Go to My Packs
+            Open my packs
           </Link>
         </div>
       )}
 
       {state === "failed" && (
-        <div className="space-y-4 rounded-xl bg-slate-800 p-6">
-          <p className="text-xl font-bold text-red-400">{message}</p>
-          <p className="text-slate-300">
-            If money left your account, keep your payment reference and contact
-            us through Book a Session.
+        <div className="space-y-5 border-2 border-red-400 bg-slate-800 p-8">
+          <h2 className="text-3xl text-red-400">{message}</h2>
+          <p className="max-w-xl text-slate-300">
+            If money left your account, keep your payment reference and get in
+            touch through Book a Session.
           </p>
           <Link
             to="/cart"
-            className="inline-block rounded bg-slate-700 px-4 py-2 hover:bg-slate-600"
+            className="inline-block rounded-full border-2 border-slate-600 px-6 py-2 hover:border-slate-400"
           >
             Back to the cart
           </Link>

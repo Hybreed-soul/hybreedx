@@ -7,10 +7,8 @@ export default function Home() {
   return (
     <div className="space-y-10">
       <header>
-        <h1 className="text-5xl text-white md:text-6xl">Welcome to my world</h1>
-        <p className="mt-3 max-w-xl text-lg text-slate-300">
-          Hybreed’s Digital Product Identity
-        </p>
+        <h1 className="text-5xl text-white md:text-6xl">Welcome to HybreedX</h1>
+        <p className="mt-3 max-w-xl text-lg text-slate-300">Digital Identity</p>
       </header>
 
       <WeeklyCard />

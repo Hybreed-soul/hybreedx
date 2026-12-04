@@ -54,61 +54,65 @@ export default function Cart() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       <header>
-        <h1 className="text-4xl font-bold text-amber-300">Your Cart</h1>
+        <h1 className="text-5xl text-white">Your cart</h1>
       </header>
 
       {items.length === 0 ? (
-        <div className="rounded-xl bg-slate-800 p-6">
-          <p className="text-slate-300">Your cart is empty.</p>
+        <div className="border-2 border-slate-700 bg-slate-800 p-8">
+          <p className="text-lg text-slate-300">
+            Your cart is empty. Pick a pack from the shop to get started.
+          </p>
           <Link
             to="/shop"
-            className="mt-4 inline-block rounded bg-amber-300 px-4 py-2 font-semibold text-slate-900 hover:bg-amber-200"
+            className="mt-5 inline-block rounded-full bg-amber-300 px-6 py-3 font-semibold text-slate-900 hover:bg-amber-200"
           >
-            Go to the Shop
+            Browse the shop
           </Link>
         </div>
       ) : (
         <>
-          <ul className="space-y-3">
+          <ul className="divide-y divide-slate-700 border-2 border-slate-700 bg-slate-800">
             {items.map((item) => (
-              <li
-                key={item.id}
-                className="flex items-center justify-between rounded-xl bg-slate-800 p-4"
-              >
-                <div>
-                  <p className="text-sm uppercase tracking-widest text-amber-300">
-                    {item.type}
-                  </p>
-                  <p className="text-lg font-semibold">{item.name}</p>
+              <li key={item.id} className="flex items-center gap-4 p-4">
+                <div className="flex h-16 w-16 shrink-0 items-center justify-center bg-slate-950 font-display text-3xl text-amber-300">
+                  {item.name.charAt(0)}
                 </div>
-                <div className="flex items-center gap-4">
-                  <p className="text-lg font-bold">{money(item.price)}</p>
-                  <button
-                    onClick={() => removeItem(item.id)}
-                    className="rounded bg-slate-700 px-3 py-1 hover:bg-slate-600"
-                  >
-                    Remove
-                  </button>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-lg font-semibold">{item.name}</p>
+                  <p className="text-sm text-slate-400">{item.type}</p>
                 </div>
+                <p
+                  className={`text-lg font-bold ${
+                    item.price === 0 ? "text-teal-300" : ""
+                  }`}
+                >
+                  {money(item.price)}
+                </p>
+                <button
+                  onClick={() => removeItem(item.id)}
+                  className="text-sm text-slate-400 underline hover:text-white"
+                >
+                  Remove
+                </button>
               </li>
             ))}
           </ul>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl bg-slate-950 p-5">
-            <p className="text-2xl font-bold">Total: {money(total)}</p>
+          <div className="flex flex-wrap items-center justify-between gap-4 border-2 border-slate-700 bg-slate-950 p-6">
+            <p className="font-display text-3xl">Total: {money(total)}</p>
             <div className="flex flex-wrap gap-3">
               <button
                 onClick={clearCart}
-                className="rounded bg-slate-700 px-4 py-2 hover:bg-slate-600"
+                className="rounded-full border-2 border-slate-600 px-5 py-2 hover:border-slate-400"
               >
                 Clear cart
               </button>
               {freeCount > 0 && (
                 <button
                   onClick={handleClaim}
-                  className="rounded bg-amber-300 px-4 py-2 font-semibold text-slate-900 hover:bg-amber-200"
+                  className="rounded-full bg-amber-300 px-6 py-2 font-semibold text-slate-900 hover:bg-amber-200"
                 >
                   Claim {freeCount} free pack{freeCount > 1 ? "s" : ""}
                 </button>
@@ -117,34 +121,36 @@ export default function Cart() {
           </div>
 
           {paidItems.length > 0 && (
-            <div className="space-y-3 rounded-xl bg-slate-800 p-5">
-              <h2 className="text-xl font-bold">
+            <div className="space-y-4 border-2 border-amber-300 bg-slate-800 p-6">
+              <h2 className="text-3xl">
                 Pay for {paidItems.length} paid pack
                 {paidItems.length > 1 ? "s" : ""}
               </h2>
-              <p className="text-slate-400">
-                Payment is handled by Paystack. You will be sent there to pay,
-                then brought back here.
+              <p className="max-w-xl text-slate-300">
+                Paystack handles the payment. You will be sent there to pay,
+                then brought back here with your pack ready.
               </p>
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Your email address"
-                className="w-full rounded border border-slate-700 bg-slate-900 p-3 outline-none focus:border-amber-300"
+                className="w-full max-w-md border-2 border-slate-700 bg-slate-900 p-3 outline-none focus:border-amber-300"
               />
               {payError && <p className="text-red-400">{payError}</p>}
-              <button
-                onClick={handlePay}
-                disabled={paying}
-                className={`rounded px-6 py-3 font-semibold ${
-                  paying
-                    ? "cursor-not-allowed bg-slate-700 text-slate-400"
-                    : "bg-amber-300 text-slate-900 hover:bg-amber-200"
-                }`}
-              >
-                {paying ? "Starting payment..." : `Pay ${money(paidTotal)}`}
-              </button>
+              <div>
+                <button
+                  onClick={handlePay}
+                  disabled={paying}
+                  className={`rounded-full px-8 py-3 font-semibold ${
+                    paying
+                      ? "cursor-not-allowed bg-slate-700 text-slate-400"
+                      : "bg-amber-300 text-slate-900 hover:bg-amber-200"
+                  }`}
+                >
+                  {paying ? "Starting payment..." : `Pay ${money(paidTotal)}`}
+                </button>
+              </div>
             </div>
           )}
         </>
