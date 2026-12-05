@@ -7,7 +7,7 @@ function Photo({ item, className }) {
   }
   return (
     <div
-      className={`flex items-center justify-center bg-slate-950 text-slate-500 ${className}`}
+      className={`flex min-h-48 min-w-64 items-center justify-center bg-slate-950 text-slate-500 ${className}`}
     >
       Add photo
     </div>
@@ -33,69 +33,72 @@ export default function Gallery() {
   const current = isOpen ? gallery[open] : null;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       <header>
-        <h1 className="text-4xl font-bold text-amber-300">Gallery</h1>
-        <p className="mt-2 text-slate-300">
+        <h1 className="text-5xl text-white">Gallery</h1>
+        <p className="mt-3 max-w-xl text-lg text-slate-300">
           Moments from the road, the stage and the rooms in between.
         </p>
       </header>
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
         {gallery.map((item, index) => (
           <button
             key={item.id}
             onClick={() => setOpen(index)}
-            className="group overflow-hidden rounded-xl bg-slate-800 text-left"
+            className={`bg-white p-3 pb-4 text-left shadow-[6px_6px_0_0_var(--color-slate-950)] transition-transform hover:rotate-0 ${
+              index % 2 === 0 ? "rotate-1" : "-rotate-1"
+            }`}
           >
-            <div className="aspect-[4/3] overflow-hidden">
-              <Photo
-                item={item}
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
+            <div className="aspect-square overflow-hidden">
+              <Photo item={item} className="h-full w-full object-cover" />
             </div>
-            <div className="p-4">
-              <p className="font-semibold">{item.caption}</p>
-              <p className="text-sm text-slate-400">{item.event}</p>
-            </div>
+            <p className="mt-3 font-semibold text-slate-900">{item.caption}</p>
+            <p className="text-sm text-slate-700">{item.event}</p>
           </button>
         ))}
       </div>
 
       {current && (
         <div
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/90 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/95 p-4"
           onClick={() => setOpen(null)}
+          role="dialog"
+          aria-modal="true"
         >
           <div
-            className="flex w-full max-w-4xl flex-col items-center"
+            className="flex w-full max-w-3xl flex-col items-center"
             onClick={(e) => e.stopPropagation()}
           >
-            <Photo
-              item={current}
-              className="max-h-[70vh] w-full rounded-xl object-contain py-24"
-            />
-            <p className="mt-4 text-xl font-semibold">{current.caption}</p>
-            <p className="text-slate-400">{current.event}</p>
+            <div className="bg-white p-4">
+              <Photo
+                item={current}
+                className="max-h-[65vh] w-auto max-w-full object-contain"
+              />
+              <p className="mt-3 font-semibold text-slate-900">
+                {current.caption}
+              </p>
+              <p className="text-sm text-slate-700">{current.event}</p>
+            </div>
 
-            <div className="mt-5 flex gap-3">
+            <div className="mt-6 flex gap-3">
               <button
                 onClick={() =>
                   setOpen((open - 1 + gallery.length) % gallery.length)
                 }
-                className="rounded bg-slate-700 px-4 py-2 hover:bg-slate-600"
+                className="rounded-full border-2 border-slate-600 px-5 py-2 hover:border-slate-400"
               >
                 Previous
               </button>
               <button
                 onClick={() => setOpen(null)}
-                className="rounded bg-amber-300 px-4 py-2 font-semibold text-slate-900 hover:bg-amber-200"
+                className="rounded-full bg-amber-300 px-6 py-2 font-semibold text-slate-900 hover:bg-amber-200"
               >
                 Close
               </button>
               <button
                 onClick={() => setOpen((open + 1) % gallery.length)}
-                className="rounded bg-slate-700 px-4 py-2 hover:bg-slate-600"
+                className="rounded-full border-2 border-slate-600 px-5 py-2 hover:border-slate-400"
               >
                 Next
               </button>
