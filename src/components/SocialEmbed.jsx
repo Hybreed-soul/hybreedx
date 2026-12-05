@@ -18,13 +18,13 @@ export default function SocialEmbed({
 
   if (missing) {
     frame = (
-      <div className="flex min-h-48 items-center justify-center rounded-lg border border-dashed border-slate-600 bg-slate-950 p-4 text-center text-slate-400">
+      <div className="flex min-h-48 items-center justify-center border-2 border-dashed border-slate-600 bg-slate-950 p-4 text-center text-slate-400">
         Add your {label} ID in src/data/booth.js
       </div>
     );
   } else if (platform === "youtube") {
     frame = (
-      <div className="aspect-video overflow-hidden rounded-lg">
+      <div className="aspect-video overflow-hidden bg-slate-950">
         <iframe
           className="h-full w-full"
           src={`https://www.youtube.com/embed/${embedId}`}
@@ -37,7 +37,7 @@ export default function SocialEmbed({
   } else if (platform === "tiktok") {
     frame = (
       <iframe
-        className="mx-auto h-[740px] w-full max-w-[325px] rounded-lg"
+        className="mx-auto h-[740px] w-full max-w-[325px]"
         src={`https://www.tiktok.com/embed/v2/${embedId}`}
         title={title}
         loading="lazy"
@@ -48,7 +48,7 @@ export default function SocialEmbed({
   } else if (platform === "instagram") {
     frame = (
       <iframe
-        className="mx-auto h-[620px] w-full max-w-[400px] rounded-lg bg-white"
+        className="mx-auto h-[620px] w-full max-w-[400px] bg-white"
         src={`https://www.instagram.com/${kind}/${embedId}/embed`}
         title={title}
         loading="lazy"
@@ -66,7 +66,7 @@ export default function SocialEmbed({
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-3 inline-block text-sm text-amber-300 hover:underline"
+          className="mt-3 inline-block text-amber-300 underline hover:text-amber-200"
         >
           Open on {label}
         </a>
