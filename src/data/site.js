@@ -1,15 +1,15 @@
 export const site = {
   brand: "HybreedX",
   owner: "Hybreed-soul",
-  contactEmail: "",
+  contactEmail: "usengideon0@gmail.com",
   lastUpdated: "December 2026",
 };
 
 export const about = {
   headline: "Welcome to my world",
   paragraphs: [
-    "I am Hybreed-soul, a drummer who plays soul music. HybreedX is my digital home: weekly mantras, lessons, drum packs, fitness, and a stage for businesses I believe in.",
-    "[Add your story here: how you started, what you play, and what you want musicians to take from this space.]",
+    " Digital home: weekly mantras, lessons, drum packs, fitness, businesses I believe in...",
+    "[welcome]",
   ],
   highlights: [
     "A mantra and a video every week",
@@ -46,14 +46,14 @@ export const terms = [
     id: "refunds",
     title: "Refunds",
     body: [
-      "Packs are digital and delivered straight away. [Add your refund policy here, for example: refunds are available if a pack could not be delivered or does not work, and requests must be made within a set number of days.]",
+      "Packs are digital and delivered straight away. [refunds are available if a pack could not be delivered, and requests must be made within a set number of days.]",
     ],
   },
   {
     id: "sessions",
     title: "Sessions and lessons",
     body: [
-      "A booking request is not a confirmed booking until I confirm it with you. [Add your cancellation and rescheduling policy here.]",
+      "A booking request is not a confirmed booking until I confirm it with you. [No cancellation and rescheduling policy needed here, as terms and conditions will be met .]",
     ],
   },
   {
@@ -72,7 +72,7 @@ export const privacy = [
     body: [
       "At checkout, you enter your email address. It is used by Paystack to process your payment and send your receipt.",
       "If you send a booking request, the details you type (name, contact, date, message) go to my WhatsApp or email.",
-      "To make the site work, your browser stores your cart, claimed packs, purchases and checklist ticks on your own device. This is not kept on a HybreedX server.",
+      "To make the site work, your browser stores your cart, claimed packs, purchases and checklist ticks on your own device. This is not kept on a HybreedX.",
     ],
   },
   {

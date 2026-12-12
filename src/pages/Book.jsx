@@ -4,7 +4,7 @@ import { contact, packages } from "../data/booking";
 const emptyForm = { name: "", contactInfo: "", date: "", message: "" };
 
 const inputClass =
-  "w-full rounded border border-slate-700 bg-slate-900 p-3 outline-none focus:border-amber-300";
+  "w-full border-2 border-slate-700 bg-slate-900 p-3 outline-none focus:border-amber-300";
 
 export default function Book() {
   const [selected, setSelected] = useState("");
@@ -55,19 +55,17 @@ export default function Book() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-12">
       <header>
-        <h1 className="text-4xl font-bold text-amber-300">Book a Session</h1>
-        <p className="mt-2 text-slate-300">
+        <h1 className="text-5xl text-white">Book a session</h1>
+        <p className="mt-3 max-w-xl text-lg text-slate-300">
           Pick a package, tell me about it, and send the request.
         </p>
       </header>
 
-      <section>
-        <h2 className="mb-3 text-sm uppercase tracking-widest text-slate-400">
-          1. Choose a package
-        </h2>
-        <div className="grid gap-4 md:grid-cols-3">
+      <section className="space-y-5">
+        <h2 className="text-3xl">Choose a package</h2>
+        <div className="grid gap-6 md:grid-cols-3">
           {packages.map((p) => {
             const active = selected === p.id;
             return (
@@ -76,34 +74,42 @@ export default function Book() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setSelected(p.id)}
-                className={`rounded-xl border-2 p-5 text-left ${
+                className={`border-2 p-6 text-left transition-colors ${
                   active
-                    ? "border-amber-300 bg-slate-800"
-                    : "border-transparent bg-slate-800 hover:border-slate-600"
+                    ? "border-amber-300 bg-amber-300 text-slate-900"
+                    : "border-slate-700 bg-slate-800 hover:border-slate-500"
                 }`}
               >
-                <h3 className="text-xl font-bold">{p.name}</h3>
-                <p className="mt-2 text-slate-400">{p.description}</p>
-                <p className="mt-3 font-semibold text-amber-300">{p.price}</p>
+                <h3 className="font-display text-2xl leading-tight">
+                  {p.name}
+                </h3>
+                <p
+                  className={`mt-3 ${active ? "text-slate-800" : "text-slate-300"}`}
+                >
+                  {p.description}
+                </p>
+                <p
+                  className={`mt-4 font-semibold ${
+                    active ? "text-slate-900" : "text-amber-300"
+                  }`}
+                >
+                  {p.price}
+                </p>
               </button>
             );
           })}
         </div>
       </section>
 
-      <section>
-        <h2 className="mb-3 text-sm uppercase tracking-widest text-slate-400">
-          2. Your details
-        </h2>
+      <section className="space-y-5">
+        <h2 className="text-3xl">Your details</h2>
         <form
           onSubmit={handleSubmit}
-          className="space-y-4 rounded-xl bg-slate-800 p-6"
+          className="space-y-5 border-2 border-slate-700 bg-slate-800 p-6 md:p-8"
         >
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-5 md:grid-cols-2">
             <div>
-              <label className="mb-1 block text-sm text-slate-300">
-                Your name
-              </label>
+              <label className="mb-1 block text-slate-300">Your name</label>
               <input
                 type="text"
                 value={form.name}
@@ -112,7 +118,7 @@ export default function Book() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-sm text-slate-300">
+              <label className="mb-1 block text-slate-300">
                 Phone number or email
               </label>
               <input
@@ -125,7 +131,7 @@ export default function Book() {
           </div>
 
           <div>
-            <label className="mb-1 block text-sm text-slate-300">
+            <label className="mb-1 block text-slate-300">
               Preferred date (optional)
             </label>
             <input
@@ -137,7 +143,7 @@ export default function Book() {
           </div>
 
           <div>
-            <label className="mb-1 block text-sm text-slate-300">
+            <label className="mb-1 block text-slate-300">
               Tell me about it (optional)
             </label>
             <textarea
@@ -152,7 +158,7 @@ export default function Book() {
 
           <button
             type="submit"
-            className="rounded bg-amber-300 px-6 py-3 font-semibold text-slate-900 hover:bg-amber-200"
+            className="rounded-full bg-amber-300 px-8 py-3 font-semibold text-slate-900 hover:bg-amber-200"
           >
             Send booking request
           </button>
@@ -160,7 +166,7 @@ export default function Book() {
       </section>
 
       {fallback && (
-        <section className="rounded-xl border border-amber-300/40 bg-slate-950 p-5">
+        <section className="border-2 border-amber-300 bg-slate-950 p-6">
           <p className="font-semibold text-amber-300">
             Add your WhatsApp number or email in src/data/booking.js to send
             requests automatically. Here is the request:
