@@ -4,7 +4,6 @@ import Home from "./pages/Home";
 import Learn from "./pages/Learn";
 import Fitness from "./pages/Fitness";
 import AdvertArena from "./pages/AdvertArena";
-import AdsMoney from "./pages/AdsMoney";
 import Gallery from "./pages/Gallery";
 import Shop from "./pages/Shop";
 import MyPacks from "./pages/MyPacks";
@@ -22,7 +21,7 @@ export default function App() {
         <Route path="/learn" element={<Learn />} />
         <Route path="/fitness" element={<Fitness />} />
         <Route path="/advert-arena" element={<AdvertArena />} />
-        <Route path="/ads-money" element={<AdsMoney />} />
+
         <Route path="/gallery" element={<Gallery />} />
         <Route path="/shop" element={<Shop />} />
         <Route path="/my-packs" element={<MyPacks />} />
