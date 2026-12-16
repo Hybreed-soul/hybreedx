@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HybreedX | Under construction</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0f1220;
+        --bg2: #1c2142;
+        --accent: #e8b86a;
+        --text: #eef0f8;
+        --muted: #9aa0b8;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 32px 24px;
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(
+            circle at 80% 0%,
+            rgba(232, 184, 106, 0.18),
+            transparent 45%
+          ),
+          radial-gradient(
+            circle at 0% 100%,
+            rgba(110, 120, 255, 0.2),
+            transparent 50%
+          ),
+          linear-gradient(160deg, var(--bg) 0%, var(--bg2) 100%);
+        text-align: center;
+      }
+      main {
+        max-width: 520px;
+      }
+      .bars {
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        gap: 6px;
+        height: 48px;
+        margin-bottom: 28px;
+      }
+      .bars span {
+        width: 8px;
+        height: 100%;
+        border-radius: 4px;
+        background: var(--accent);
+        transform-origin: bottom;
+        animation: beat 1.2s ease-in-out infinite;
+      }
+      .bars span:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+      .bars span:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .bars span:nth-child(4) {
+        animation-delay: 0.45s;
+      }
+      .bars span:nth-child(5) {
+        animation-delay: 0.6s;
+      }
+      @keyframes beat {
+        0%,
+        100% {
+          transform: scaleY(0.25);
+        }
+        50% {
+          transform: scaleY(1);
+        }
+      }
+      .brand {
+        text-transform: uppercase;
+        letter-spacing: 0.25em;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--accent);
+        margin-bottom: 14px;
+      }
+      h1 {
+        font-family: "Fraunces", Georgia, serif;
+        font-size: clamp(2rem, 7vw, 3rem);
+        line-height: 1.15;
+        margin-bottom: 16px;
+      }
+      p {
+        color: var(--muted);
+        font-size: 1.05rem;
+        line-height: 1.6;
+      }
+      .pill {
+        display: inline-block;
+        margin-top: 28px;
+        padding: 8px 18px;
+        border-radius: 999px;
+        border: 1px solid rgba(232, 184, 106, 0.5);
+        color: var(--accent);
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+      footer {
+        margin-top: 40px;
+        font-size: 0.8rem;
+        color: var(--muted);
+        opacity: 0.7;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .bars span {
+          animation: none;
+          transform: scaleY(0.6);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <p class="brand">HybreedX</p>
+      <h1>Something good is being built.</h1>
+      <p>
+        Welcome to my world. HybreedX is getting a fresh new look, with weekly
+        mantras, lessons and more on the way. Come back soon.
+      </p>
+      <span class="pill">Under construction</span>
+      <footer>© 2026 HybreedX</footer>
+    </main>
+  </body>
+</html>
